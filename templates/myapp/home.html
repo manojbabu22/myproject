@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Single Page Website</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    
+
+    <main class="container section">
+        <h2>Website Gallery</h2>
+        <div class="grid">
+            {% for item in contents %}
+            <article class="card">
+                <img src="{{ item.photo.url }}" alt="{{ item.title }}">
+                <div class="card-body">
+                    <h3>{{ item.title }}</h3>
+                    {% if item.subtitle %}<p class="subtitle">{{ item.subtitle }}</p>{% endif %}
+                    <p>{{ item.description }}</p>
+                </div>
+            </article>
+            {% empty %}
+            <div class="empty-box">
+                <p>No content added yet. Please add photos and descriptions from the admin panel.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
